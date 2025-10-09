@@ -1,7 +1,4 @@
-"""
-Healthcare Readmission Prediction Dashboard
-Interactive Streamlit app for predicting hospital readmission risk.
-"""
+
 
 import streamlit as st
 import pandas as pd

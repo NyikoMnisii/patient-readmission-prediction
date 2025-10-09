@@ -61,7 +61,7 @@ def simple_random_augment_minority(df, numeric_cols, label_col="readmitted", tar
     return df_balanced
 
 
-# 🔁 Apply augmentation
+# Apply augmentation
 train_balanced = simple_random_augment_minority(train, numeric_cols, "readmitted", target_class=1)
 
 print(f"Original data shape: {train.shape}")
@@ -91,7 +91,7 @@ model.fit(X_train, y_train)
 
 # Evaluate
 y_val_pred = model.predict(X_val)
-print("\n📊 Validation Performance:")
+print("\n Validation Performance:")
 print(classification_report(y_val, y_val_pred))
 
 ConfusionMatrixDisplay.from_predictions(y_val, y_val_pred)
@@ -110,4 +110,4 @@ test_preds = model.predict(X_test_proc)
 submission = sample_submission.copy()
 submission["readmitted"] = test_preds
 submission.to_csv("my_submission_random_aug.csv", index=False)
-print("✅ Submission file 'my_submission_random_aug.csv' created.")
+print(" Submission file 'my_submission_random_aug.csv' created.")

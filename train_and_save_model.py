@@ -1,9 +1,3 @@
-"""
-Train and Save Model Script
-This script replicates the training logic from healthcare_readmission_prediction.py
-and saves the trained model and preprocessor for use in dashboard and API.
-"""
-
 import pandas as pd
 import numpy as np
 import joblib
@@ -11,11 +5,11 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import classification_report, ConfusionMatrixDisplay
-import matplotlib.pyplot as plt
+from sklearn.metrics import classification_report
+
 
 # Load data
-print("📥 Loading data...")
+print(" Loading data...")
 train = pd.read_csv("data/train_df.csv")
 test = pd.read_csv("data/test_df.csv")
 
@@ -64,9 +58,9 @@ def simple_random_augment_minority(df, numeric_cols, label_col="readmitted", tar
     df_balanced = pd.concat([df, df_augmented], ignore_index=True)
     return df_balanced
 
-# Apply augmentation
-print("🔄 Applying data augmentation...")
-train_original = train.copy()  # Keep original for visualization
+# augmentating the data
+print(" Applying data augmentation...")
+train_original = train.copy()
 train_balanced = simple_random_augment_minority(train, numeric_cols, "readmitted", target_class=1)
 
 print(f"Original data shape: {train.shape}")
@@ -76,13 +70,13 @@ print(train["readmitted"].value_counts())
 print("\nClass distribution (after augmentation):")
 print(train_balanced["readmitted"].value_counts())
 
-# Define features and target
+# feature engineering
 features = numeric_cols + categorical_cols
 X = train_balanced[features]
 y = train_balanced["readmitted"]
 
 # Preprocessing
-print("\n🔧 Creating preprocessor...")
+print("\n Creating preprocessor...")
 preprocessor = ColumnTransformer([
     ("onehot", OneHotEncoder(drop='first', handle_unknown='ignore'), categorical_cols),
     ("scale", StandardScaler(), numeric_cols)
@@ -96,17 +90,17 @@ X_train, X_val, y_train, y_val = train_test_split(
 )
 
 # Train model
-print("\n🚀 Training Random Forest model...")
+print("\n Training Random Forest model...")
 model = RandomForestClassifier(n_estimators=100, random_state=42)
 model.fit(X_train, y_train)
 
 # Evaluate
 y_val_pred = model.predict(X_val)
-print("\n📊 Validation Performance:")
+print("\n Validation Performance:")
 print(classification_report(y_val, y_val_pred))
 
 # Save model and preprocessor
-print("\n💾 Saving model and preprocessor...")
+print("\n Saving model and preprocessor...")
 joblib.dump(model, "model.pkl")
 joblib.dump(preprocessor, "preprocessor.pkl")
 
@@ -122,8 +116,4 @@ metadata = {
 }
 joblib.dump(metadata, "model_metadata.pkl")
 
-print("\n✅ Model saved as 'model.pkl'")
-print("✅ Preprocessor saved as 'preprocessor.pkl'")
-print("✅ Metadata saved as 'model_metadata.pkl'")
-print("\n🎉 Training complete! You can now run the dashboard and API.")
 
